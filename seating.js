@@ -101,7 +101,7 @@
   function frame(focus){
     const width=camera.clientWidth;
     const height=camera.clientHeight;
-    const stageWidth=stage.offsetWidth||680;
+    const stageWidth=stage.offsetWidth||580;
     const stageHeight=stage.offsetHeight||800;
     let scale,x,y;
     if(focus&&target){
