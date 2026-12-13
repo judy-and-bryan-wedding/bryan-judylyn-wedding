@@ -102,7 +102,7 @@
     const width=camera.clientWidth;
     const height=camera.clientHeight;
     const stageWidth=stage.offsetWidth||580;
-    const stageHeight=stage.offsetHeight||800;
+    const stageHeight=stage.offsetHeight||680;
     let scale,x,y;
     if(focus&&target){
       scale=Math.min(1.25,Math.max(.88,width/390));
