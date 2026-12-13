@@ -1,0 +1,217 @@
+(function(){
+  const guestNames=[
+    'Esther Celine Sampaga','Alyzza Ann Guevarra','Felirose Nuevo',
+    'Jemar Rañin','Catherine Malto','Adrian Sampaga','Patricia Marie Tungcab-Sampaga','Catherine Lao','Andong Sampaga III',
+    'Cherry Mae Fuentes','Lyssa Eunice Sampaga','Jaselle Jimenez','Rosario Bernadeth Baltazar','Celyn Cortez',
+    'Janella Gail Guevarra','Jerwin Guevarra','Bernard Jay Sampaga','Eriel Fredrick Abizo','Pierre Angelli Abizo',
+    'Niña Eunice Abizo','Mirasol Sampaga','Jerome Guevarra','Steffany Maddison Sampaga',
+    'Estilita Cruz','Steven Matthew Sampaga','Arnold Parilla','Rowena Guevarra','Joselito Guevarra',
+    'Ian Gabriel Toldo','Ravenmarc Sacare','Janine Dagdag','Lorna Gotardo','Louise Alessandra Nuevo','Lucia Cortez',
+    'Macon Nabong','Ginalyn Guevarra','Marc Andrew Tan','Felicidad Abizo','Elino Abizo Jr','Arcelli Adona',
+    'Joshua Guevarra','Berlin Sze-Ching','Eric Ching','Spencer Sze','Rona Lim','Paul Dagdag',
+    'Jefferson Tan','Maria Catherine Sango','Alaine Toldo'
+  ];
+
+  // Original numbers supplied by the couple. Seat 13 is inserted for Alaine;
+  // every original seat numbered 13 or higher moves forward by one.
+  const originalSeats=new Map([
+    ['Esther Celine Sampaga',30],['Alyzza Ann Guevarra',46],['Felirose Nuevo',22],['Jemar Rañin',10],
+    ['Catherine Malto',33],['Adrian Sampaga',32],['Patricia Marie Tungcab-Sampaga',31],['Catherine Lao',28],
+    ['Andong Sampaga III',27],['Cherry Mae Fuentes',12],['Lyssa Eunice Sampaga',35],['Jaselle Jimenez',16],
+    ['Rosario Bernadeth Baltazar',47],['Celyn Cortez',45],['Janella Gail Guevarra',18],['Jerwin Guevarra',20],
+    ['Bernard Jay Sampaga',29],['Eriel Fredrick Abizo',40],['Pierre Angelli Abizo',41],['Niña Eunice Abizo',42],
+    ['Mirasol Sampaga',25],['Jerome Guevarra',15],['Steffany Maddison Sampaga',24],['Estilita Cruz',26],
+    ['Steven Matthew Sampaga',37],['Arnold Parilla',36],['Rowena Guevarra',13],['Joselito Guevarra',14],
+    ['Ian Gabriel Toldo',6],['Ravenmarc Sacare',11],['Janine Dagdag',48],['Lorna Gotardo',3],
+    ['Louise Alessandra Nuevo',23],['Lucia Cortez',21],['Macon Nabong',46],['Ginalyn Guevarra',19],
+    ['Marc Andrew Tan',7],['Felicidad Abizo',38],['Elino Abizo Jr',39],['Arcelli Adona',44],
+    ['Joshua Guevarra',17],['Berlin Sze-Ching',2],['Eric Ching',8],['Spencer Sze',1],['Rona Lim',5],
+    ['Paul Dagdag',43],['Jefferson Tan',9],['Maria Catherine Sango',4]
+  ]);
+
+  const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const uniqueGuests=[];
+  const seen=new Set();
+  guestNames.forEach(name=>{
+    const key=normalize(name);
+    if(seen.has(key))return;
+    seen.add(key);
+    const original=originalSeats.get(name);
+    const seat=name==='Alaine Toldo'?13:(original?(original>=13?original+1:original):null);
+    const table=!seat?null:seat<=13?'Table One':seat<=37?'Table Two':'Table Three';
+    uniqueGuests.push({name,key,table,seat});
+  });
+
+  const nav=document.querySelector('nav');
+  if(nav&&!nav.querySelector('a[href="#seats"]')){
+    const link=document.createElement('a');
+    link.href='#seats';
+    link.textContent='Find seats';
+    nav.append(link);
+  }
+
+  const camera=document.getElementById('venue-camera');
+  const stage=document.getElementById('venue-stage');
+  const form=document.getElementById('seat-form');
+  const input=document.getElementById('guest-name');
+  const suggestions=document.getElementById('guest-names');
+  const result=document.getElementById('seat-result');
+  const showAssigned=document.getElementById('show-assigned-seat');
+  const viewAll=document.getElementById('view-all-seats');
+  if(!camera||!stage||!form)return;
+
+  uniqueGuests.forEach(guest=>{
+    const option=document.createElement('option');
+    option.value=guest.name;
+    suggestions.append(option);
+  });
+
+  const seatElements=new Map();
+  stage.querySelectorAll('.table-zone').forEach(zone=>{
+    const count=+zone.dataset.count;
+    const start=+zone.dataset.start;
+    for(let index=0;index<count;index++){
+      const number=start+index;
+      const sideCount=Math.floor(count/2);
+      const seat=document.createElement('span');
+      let x,y;
+      if(index<sideCount){
+        x=22;
+        y=count>13?36+index*25.5:42+index*39;
+      }else if(index<sideCount*2){
+        x=130;
+        const row=index-sideCount;
+        y=count>13?36+row*25.5:42+row*39;
+      }else{
+        x=76;
+        y=count>13?343:285;
+      }
+      seat.className='seat-dot';
+      seat.textContent=number;
+      seat.style.left=x+'px';
+      seat.style.top=y+'px';
+      seat.setAttribute('aria-label','Seat '+String(number).padStart(2,'0')+' at '+zone.dataset.table);
+      zone.append(seat);
+      seatElements.set(number,seat);
+    }
+  });
+
+  let target=null;
+
+  function frame(focus){
+    const width=camera.clientWidth;
+    const height=camera.clientHeight;
+    const stageWidth=stage.offsetWidth||680;
+    const stageHeight=stage.offsetHeight||800;
+    let scale,x,y;
+    if(focus&&target){
+      scale=Math.min(1.25,Math.max(.88,width/390));
+      const zone=target.parentElement;
+      const targetX=zone.offsetLeft+target.offsetLeft+14;
+      const targetY=zone.offsetTop+target.offsetTop+14;
+      x=width/2-targetX*scale;
+      y=height/2-targetY*scale;
+      x=Math.min(8,Math.max(width-stageWidth*scale-8,x));
+      y=Math.min(8,Math.max(height-stageHeight*scale-8,y));
+    }else{
+      scale=Math.min((width-18)/stageWidth,(height-18)/stageHeight);
+      x=(width-stageWidth*scale)/2;
+      y=(height-stageHeight*scale)/2;
+    }
+    stage.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
+  }
+
+  function clearTarget(){
+    camera.classList.remove('is-found');
+    if(target){
+      target.classList.remove('target');
+      target.querySelector('.seat-arrow')?.remove();
+    }
+    target=null;
+    showAssigned.disabled=true;
+  }
+
+  function focusAssignedSeat(){
+    if(!target)return;
+    camera.classList.remove('is-found');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      camera.classList.add('is-found');
+      frame(true);
+    }));
+  }
+
+  function selectSeat(guest){
+    clearTarget();
+    target=seatElements.get(guest.seat);
+    if(!target)return;
+    target.classList.add('target');
+    const arrow=document.createElement('span');
+    const label=document.createElement('b');
+    arrow.className='seat-arrow';
+    label.textContent=guest.table+' · Seat '+String(guest.seat).padStart(2,'0');
+    arrow.append(label);
+    arrow.insertAdjacentHTML('beforeend','<svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 35C12 27 5 23 3 16C1 8 6 2 14 2s13 6 11 14c-2 7-9 11-11 19Z" fill="currentColor"/><circle cx="14" cy="13" r="4" fill="#f7f3e8"/></svg>');
+    target.append(arrow);
+    showAssigned.disabled=false;
+    focusAssignedSeat();
+  }
+
+  function renderResult(guest){
+    result.replaceChildren();
+    result.classList.toggle('is-pending',!guest.seat);
+    const heading=document.createElement('span');
+    const name=document.createElement('strong');
+    heading.textContent=guest.seat?'Your seat assignment':'Assignment pending';
+    name.className='seat-result-name';
+    name.textContent=guest.name;
+    result.append(heading,name);
+    if(guest.seat){
+      const table=document.createElement('strong');
+      const seat=document.createElement('strong');
+      table.textContent=guest.table;
+      seat.textContent='Seat '+String(guest.seat).padStart(2,'0');
+      result.append(table,seat);
+      selectSeat(guest);
+    }else{
+      const pending=document.createElement('strong');
+      pending.textContent='Seat details coming soon';
+      result.append(pending);
+      clearTarget();
+      frame(false);
+    }
+  }
+
+  function showMessage(title,text){
+    clearTarget();
+    frame(false);
+    result.classList.remove('is-pending');
+    result.replaceChildren();
+    const heading=document.createElement('span');
+    const body=document.createElement('strong');
+    heading.textContent=title;
+    body.className='seat-result-name';
+    body.textContent=text;
+    result.append(heading,body);
+  }
+
+  function findGuest(){
+    const query=normalize(input.value);
+    if(!query){showMessage('Guest lookup','Enter your full name above.');return;}
+    let guest=uniqueGuests.find(item=>item.key===query);
+    if(!guest){
+      const matches=uniqueGuests.filter(item=>item.key.includes(query));
+      if(matches.length===1)guest=matches[0];
+      else if(matches.length>1){showMessage('More than one match','Please select your full name from the suggestions.');return;}
+    }
+    if(!guest){showMessage('Name not found','Please check the spelling or ask the reception team for help.');return;}
+    input.value=guest.name;
+    renderResult(guest);
+  }
+
+  form.addEventListener('submit',event=>{event.preventDefault();findGuest();});
+  input.addEventListener('change',()=>{if(input.value) findGuest();});
+  showAssigned.addEventListener('click',focusAssignedSeat);
+  viewAll.addEventListener('click',()=>{camera.classList.remove('is-found');frame(false);});
+  window.addEventListener('resize',()=>frame(camera.classList.contains('is-found')));
+  requestAnimationFrame(()=>frame(false));
+})();

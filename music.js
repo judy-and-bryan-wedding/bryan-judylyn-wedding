@@ -1,0 +1,57 @@
+const song=document.getElementById('song');
+const music=document.getElementById('music');
+const storyButton=document.querySelector('.btn');
+let fadeFrame=0;
+
+const petalShapes=[
+  'M20 62C12 52 2 40 3 22C4 10 10 4 15 5C18 5.5 19.5 9 20 12C20.5 9 22 5.5 25 5C30 4 36 10 37 22C38 40 28 52 20 62Z',
+  'M18 62C10 52 2 38 6 22C9 10 16 4 21 6C26 8 25 15 22 21C28 14 34 14 36 20C39 31 31 46 18 62Z',
+  'M20 62C11 53 1 42 4 24C6 12 12 5 17 7C20 8 20 12 20 16C20 12 20 8 24 7C31 5 36 13 36 24C39 42 29 53 20 62Z',
+  'M23 62C13 54 5 46 4 30C3 18 8 8 14 7C19 6 21 11 21 17C24 11 29 8 33 11C38 16 35 31 31 40C28 49 25 56 23 62Z'
+];
+
+document.querySelectorAll('.petals b').forEach((petal,index)=>{
+  const type=index%4;
+  petal.querySelectorAll('svg > path:first-of-type').forEach(path=>path.setAttribute('d',petalShapes[type]));
+  const fall=[34,32,37,35][type]+(index%3)*1.25;
+  const drift=[19,21,23,18][type]+(index%2)*1.1;
+  const turn=[20,22,24,21][type]+(index%3)*.9;
+  petal.style.setProperty('--fall-time',`${fall}s`);
+  petal.style.setProperty('--drift-time',`${drift}s`);
+  petal.style.setProperty('--turn-time',`${turn}s`);
+  petal.style.setProperty('--fl',`${-(Math.random()*fall).toFixed(2)}s`);
+});
+
+function syncMusicButton(){
+  const isPaused=song.paused;
+  music.textContent=isPaused?'♫ Music':'Ⅱ Pause';
+  music.setAttribute('aria-label',isPaused?'Play background music':'Pause background music');
+}
+
+async function playMusic(){
+  cancelAnimationFrame(fadeFrame);
+  try{
+    song.volume=0;
+    await song.play();
+    const started=performance.now();
+    function fade(now){
+      if(song.paused)return;
+      const progress=Math.min(1,(now-started)/4000);
+      song.volume=.65*progress;
+      if(progress<1)fadeFrame=requestAnimationFrame(fade);
+    }
+    fadeFrame=requestAnimationFrame(fade);
+  }catch{
+    music.title='Tap to retry music playback';
+  }
+  syncMusicButton();
+}
+
+music.addEventListener('click',()=>{
+  if(song.paused)playMusic();
+  else{cancelAnimationFrame(fadeFrame);song.pause();}
+});
+storyButton.addEventListener('click',()=>{if(song.paused)playMusic();},{once:true});
+song.addEventListener('play',syncMusicButton);
+song.addEventListener('pause',syncMusicButton);
+syncMusicButton();
