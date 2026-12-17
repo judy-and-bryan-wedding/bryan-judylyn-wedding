@@ -28,8 +28,8 @@ document.querySelectorAll('.petals b').forEach((petal,index)=>{
 function syncMusicButton(){
   const isPaused=song.paused;
   player.classList.toggle('is-playing',!isPaused);
-  musicToggle.setAttribute('aria-label',isPaused?'Play Our Wedding Song':'Pause Our Wedding Song');
-  music.title=isPaused?'Open music player':'Our Wedding Song is playing';
+  musicToggle.setAttribute('aria-label',isPaused?'Play Libu-Libong Buwan (Uuwian)':'Pause Libu-Libong Buwan (Uuwian)');
+  music.title=isPaused?'Open music player':'Libu-Libong Buwan (Uuwian) is playing';
 }
 
 function setPlayerOpen(open){
