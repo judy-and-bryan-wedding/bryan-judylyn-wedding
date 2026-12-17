@@ -59,15 +59,7 @@ async function playMusic(){
   syncMusicButton();
 }
 
-music.addEventListener('click',()=>{
-  music.classList.remove('is-clicked');
-  void music.offsetWidth;
-  music.classList.add('is-clicked');
-  setPlayerOpen(!playerOpen);
-});
-music.addEventListener('animationend',event=>{
-  if(event.animationName==='music-disc-click')music.classList.remove('is-clicked');
-});
+music.addEventListener('click',()=>setPlayerOpen(!playerOpen));
 musicToggle.addEventListener('click',()=>{
   if(song.paused)playMusic();
   else{cancelAnimationFrame(fadeFrame);song.pause();}
