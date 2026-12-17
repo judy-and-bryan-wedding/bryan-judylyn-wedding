@@ -225,8 +225,21 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 @media(max-width:520px){nav{gap:11px;padding-inline:max(8px,env(safe-area-inset-left))}nav a{font-size:13px}nav img{height:26px}.pages section:not(#story){padding-inline:18px}.pages #seats{padding-inline:14px}.seat-form{flex-direction:column}.seat-form button{padding:11px;min-height:44px}.venue-camera{height:455px}.venue-head{align-items:flex-start}.venue-head h3{font-size:22px}.upload-button,.seat-preview,.view-all{min-height:44px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seat-panel,:root:not([data-theme="light"]) .venue-panel{background:rgba(35,46,32,.9)}:root:not([data-theme="light"]) .seat-panel h3,:root:not([data-theme="light"]) .venue-head h3{color:var(--ink)}:root:not([data-theme="light"]) .sample-result{background:rgba(82,105,76,.28)}:root:not([data-theme="light"]) .sample-result strong{background:#293326;color:var(--ink)}:root:not([data-theme="light"]) .view-all{color:var(--ink)}}
 @media(prefers-reduced-motion:reduce){.venue-stage{transition:none}.seat-arrow svg,.venue-camera::before,.venue-camera::after{animation:none}}
-#music{position:fixed;right:18px;bottom:18px;z-index:30;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(91,116,88,.93);color:#fff;padding:11px 17px;box-shadow:0 7px 22px rgba(45,61,45,.24);font:14px Jost,Arial,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
-#music:hover,#music:focus-visible{background:#526b50}#music:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.music-player{position:fixed;right:14px;right:max(14px,env(safe-area-inset-right));bottom:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:30;width:58px;height:58px;isolation:isolate}
+.music-disc-button{position:absolute;right:0;bottom:0;z-index:2;width:58px;height:58px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;filter:drop-shadow(0 8px 13px rgba(32,42,30,.28));transition:transform .25s ease}
+.music-disc-button:hover{transform:scale(1.06)}.music-disc-button:focus-visible,.music-toggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.music-disc{position:relative;display:block;width:58px;height:58px;border:2px solid rgba(255,255,255,.72);border-radius:50%;background:radial-gradient(circle at center,transparent 0 9%,#e8e0c5 10% 12%,#6f8a69 13% 27%,#1c211c 28% 34%,transparent 35%),repeating-radial-gradient(circle at center,#151915 0 2px,#2d352d 3px 4px,#101310 5px 6px),conic-gradient(from 35deg,rgba(141,194,200,.3),transparent 12%,rgba(220,176,218,.25) 23%,transparent 38%,rgba(232,213,139,.25) 52%,transparent 68%,rgba(137,185,214,.28) 82%,transparent);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 12px rgba(0,0,0,.7);animation:music-idle 4.2s ease-in-out infinite;will-change:transform}
+.music-disc::before{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(255,255,255,.12);box-shadow:0 0 0 5px rgba(255,255,255,.035),0 0 0 11px rgba(255,255,255,.025)}
+.music-disc::after{content:'';position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#f9f5e9;box-shadow:0 0 0 2px #3f563b;transform:translate(-50%,-50%)}
+.music-player.is-playing .music-disc{animation:music-spin 2.8s linear infinite}
+.music-panel{position:absolute;right:47px;bottom:1px;width:min(286px,calc(100vw - 82px));min-height:56px;display:grid;grid-template-columns:1fr 42px;align-items:center;gap:10px;padding:8px 13px 8px 17px;border:1px solid rgba(255,255,255,.19);border-radius:18px 0 0 18px;background:linear-gradient(145deg,rgba(43,57,41,.97),rgba(28,37,27,.98));color:#fff;box-shadow:0 10px 30px rgba(22,30,21,.3);opacity:0;visibility:hidden;transform:translateX(24px) scale(.94);transform-origin:right center;pointer-events:none;transition:opacity .24s ease,transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;backdrop-filter:blur(12px)}
+.music-player.is-open .music-panel{opacity:1;visibility:visible;transform:translateX(0) scale(1);pointer-events:auto;transition-delay:0s}
+.music-copy{min-width:0}.music-copy small{display:flex;align-items:center;gap:6px;margin-bottom:2px;color:#b8c9b3;font:600 8px/1.2 Jost,Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}.music-copy>strong,.music-copy>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.music-copy>strong{font:600 15px/1.25 'Cormorant Garamond',Georgia,serif}.music-copy>span{margin-top:1px;color:#cbd4c8;font:400 10px/1.2 Jost,Arial,sans-serif}
+.music-eq{display:inline-flex;align-items:flex-end;gap:1px;height:8px}.music-eq i{width:2px;height:3px;border-radius:2px;background:#a9c4a3}.music-player.is-playing .music-eq i{animation:music-bar .7s ease-in-out infinite alternate}.music-player.is-playing .music-eq i:nth-child(2){animation-delay:-.35s;height:7px}.music-player.is-playing .music-eq i:nth-child(3){animation-delay:-.18s;height:5px}
+.music-toggle{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:50%;background:#f7f4ea;color:#32412f;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.22);transition:transform .2s ease,background .2s ease}.music-toggle:hover{transform:scale(1.07);background:#fff}.music-toggle-icon{position:relative;display:block;width:13px;height:15px}.music-toggle-icon::before{content:'';position:absolute;left:2px;top:1px;border-top:6.5px solid transparent;border-bottom:6.5px solid transparent;border-left:11px solid currentColor}.music-player.is-playing .music-toggle-icon::before{left:1px;top:1px;width:4px;height:13px;border:0;border-radius:1px;background:currentColor;box-shadow:8px 0 0 currentColor}
+@keyframes music-idle{0%,78%,100%{transform:rotate(0)}83%{transform:rotate(-7deg)}88%{transform:rotate(6deg)}93%{transform:rotate(-3deg)}97%{transform:rotate(2deg)}}
+@keyframes music-spin{to{transform:rotate(360deg)}}
+@keyframes music-bar{to{height:8px}}
 /* Organic 3D petals: four slow paths and curved turns that never go edge-on. */
 .petals b{perspective:480px;transform-origin:50% 50%}
 .petals .fl{transform-origin:50% 72%;transform-style:preserve-3d}
@@ -255,9 +268,9 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 @keyframes petal-turn-b{0%{transform:rotateY(62deg) rotateX(-15deg) rotateZ(24deg) skewY(4deg) scaleX(1.04);filter:brightness(1.08)}50%{transform:rotateY(-60deg) rotateX(19deg) rotateZ(-22deg) skewY(-4deg) scaleX(1.06);filter:brightness(.78)}100%{transform:rotateY(54deg) rotateX(-12deg) rotateZ(18deg) skewY(3deg) scaleX(1.03);filter:brightness(1.04)}}
 @keyframes petal-turn-c{0%{transform:rotateY(-55deg) rotateX(22deg) rotateZ(-22deg) skewX(4deg) scaleX(1.02);filter:brightness(.82)}50%{transform:rotateY(60deg) rotateX(-19deg) rotateZ(26deg) skewX(-4deg) scaleX(1.05);filter:brightness(1.1)}100%{transform:rotateY(-50deg) rotateX(16deg) rotateZ(-19deg) skewX(3deg) scaleX(1.01);filter:brightness(.86)}}
 @keyframes petal-turn-d{0%{transform:rotateY(-48deg) rotateX(28deg) rotateZ(-30deg) skewY(-4deg) scaleX(.98);filter:brightness(.86)}50%{transform:rotateY(52deg) rotateX(-30deg) rotateZ(25deg) skewY(4deg) scaleX(1.04);filter:brightness(1.09)}100%{transform:rotateY(-44deg) rotateX(25deg) rotateZ(-23deg) skewY(-3deg) scaleX(1);filter:brightness(.9)}}
-@media(max-width:600px){.petals b:nth-child(n+14){display:none}.pages #story .pn{right:54px}.pn button{padding:10px 18px}#music{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:grid;place-items:center;width:44px;height:44px;padding:0;font-size:20px;line-height:1}.music-label{display:none}.it.hid{opacity:1;visibility:visible;transform:rotate(var(--r,0deg))}}
+@media(max-width:600px){.petals b:nth-child(n+14){display:none}.pages #story .pn{right:54px}.pn button{padding:10px 18px}.music-player{right:10px;right:max(10px,env(safe-area-inset-right));bottom:10px;bottom:max(10px,env(safe-area-inset-bottom))}.it.hid{opacity:1;visibility:visible;transform:rotate(var(--r,0deg))}}
 @media(max-width:360px){.hero{padding:20px 18px 28px}.mono{width:min(52vw,190px);margin-bottom:4px}.kick{margin-bottom:10px}.vow{margin:16px 0 10px;font-size:22px}.date{margin-bottom:20px;font-size:15px}.count{padding:14px 0}.u span{margin-top:5px;font-size:13px}.tag{margin-top:20px;font-size:15px}.btn{margin-top:16px;padding:12px 32px}.cal{margin-top:10px}.pages #story h2{font-size:42px}.pages #story .pn{right:52px;gap:8px}.pn button{padding:9px 14px;font-size:17px}.upload-drop{padding-inline:18px}.seat-panel{padding:22px 18px}.venue-head{gap:8px}.view-all{padding-inline:10px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petals{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.petals{display:none}.music-disc,.music-player.is-playing .music-disc,.music-player.is-playing .music-eq i{animation:none}.music-panel{transition:none}}
 </style>
 </head>
 <body>
@@ -343,7 +356,13 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 <footer>Judylyn &amp; Bryan · 2026<a class="qr-link" href="qr-card.html">Wedding website QR</a></footer>
 </div>
 </div>
-<button id="music" type="button" aria-label="Play background music"><span class="music-icon" aria-hidden="true">♫</span><span class="music-label">Music</span></button>
+<div class="music-player" id="music-player">
+  <div class="music-panel" id="music-panel" aria-hidden="true">
+    <div class="music-copy"><small><span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>Wedding soundtrack</small><strong>Our Wedding Song</strong><span>Judylyn &amp; Bryan</span></div>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Play Our Wedding Song"><span class="music-toggle-icon" aria-hidden="true"></span></button>
+  </div>
+  <button class="music-disc-button" id="music" type="button" aria-label="Open music player" aria-controls="music-panel" aria-expanded="false"><span class="music-disc" aria-hidden="true"></span></button>
+</div>
 <audio id="song" src="assets/song.mp3" loop preload="metadata"></audio>
 <script>
 (function(){var N=6,n=0,busy=false,b=document.getElementById('board'),m=document.getElementById('map'),pg=document.getElementById('pg'),rm=matchMedia('(prefers-reduced-motion:reduce)').matches,
@@ -398,7 +417,7 @@ f();setInterval(f,1000)})();
 new IntersectionObserver(function(e){var w=document.querySelector('.petals');if(w)w.classList.toggle('off',!e[0].isIntersecting)},{threshold:0}).observe(document.querySelector('.hero'));
 </script>
 <script src="seating.js?v=7"></script>
-<script src="music.js"></script>
+<script src="music.js?v=2"></script>
 <script type="module" src="gallery.js"></script>
 </body>
 </html>

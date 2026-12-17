@@ -1,9 +1,10 @@
 const song=document.getElementById('song');
+const player=document.getElementById('music-player');
 const music=document.getElementById('music');
-const musicIcon=music.querySelector('.music-icon');
-const musicLabel=music.querySelector('.music-label');
-const storyButton=document.querySelector('.btn');
+const musicPanel=document.getElementById('music-panel');
+const musicToggle=document.getElementById('music-toggle');
 let fadeFrame=0;
+let playerOpen=false;
 
 const petalShapes=[
   'M20 62C12 52 2 40 3 22C4 10 10 4 15 5C18 5.5 19.5 9 20 12C20.5 9 22 5.5 25 5C30 4 36 10 37 22C38 40 28 52 20 62Z',
@@ -26,9 +27,17 @@ document.querySelectorAll('.petals b').forEach((petal,index)=>{
 
 function syncMusicButton(){
   const isPaused=song.paused;
-  musicIcon.textContent=isPaused?'♫':'Ⅱ';
-  musicLabel.textContent=isPaused?'Music':'Pause';
-  music.setAttribute('aria-label',isPaused?'Play background music':'Pause background music');
+  player.classList.toggle('is-playing',!isPaused);
+  musicToggle.setAttribute('aria-label',isPaused?'Play Our Wedding Song':'Pause Our Wedding Song');
+  music.title=isPaused?'Open music player':'Our Wedding Song is playing';
+}
+
+function setPlayerOpen(open){
+  playerOpen=open;
+  player.classList.toggle('is-open',open);
+  music.setAttribute('aria-expanded',String(open));
+  music.setAttribute('aria-label',open?'Close music player':'Open music player');
+  musicPanel.setAttribute('aria-hidden',String(!open));
 }
 
 async function playMusic(){
@@ -50,11 +59,15 @@ async function playMusic(){
   syncMusicButton();
 }
 
-music.addEventListener('click',()=>{
+music.addEventListener('click',()=>setPlayerOpen(!playerOpen));
+musicToggle.addEventListener('click',()=>{
   if(song.paused)playMusic();
   else{cancelAnimationFrame(fadeFrame);song.pause();}
 });
-storyButton.addEventListener('click',()=>{if(song.paused)playMusic();},{once:true});
+window.addEventListener('scroll',()=>{
+  if(playerOpen&&!song.paused)setPlayerOpen(false);
+},{passive:true});
 song.addEventListener('play',syncMusicButton);
 song.addEventListener('pause',syncMusicButton);
+setPlayerOpen(false);
 syncMusicButton();
