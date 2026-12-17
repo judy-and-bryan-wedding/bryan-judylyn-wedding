@@ -76,15 +76,15 @@
       const seat=document.createElement('span');
       let x,y;
       if(index<sideCount){
-        x=22;
-        y=count>13?36+index*25.5:42+index*39;
+        x=count>13?30:28;
+        y=count>13?18+index*25:38+index*36;
       }else if(index<sideCount*2){
-        x=130;
+        x=114;
         const row=index-sideCount;
-        y=count>13?36+row*25.5:42+row*39;
+        y=count>13?18+row*25:38+row*36;
       }else{
-        x=76;
-        y=count>13?343:285;
+        x=71;
+        y=count>13?316:266;
       }
       seat.className='seat-dot';
       seat.textContent=number;
@@ -105,14 +105,12 @@
     const stageHeight=stage.offsetHeight||680;
     let scale,x,y;
     if(focus&&target){
-      scale=Math.min(1.25,Math.max(.88,width/390));
       const zone=target.parentElement;
-      const targetX=zone.offsetLeft+target.offsetLeft+14;
-      const targetY=zone.offsetTop+target.offsetTop+14;
+      scale=Math.min(1.1,Math.max(.92,Math.min((width-36)/zone.offsetWidth,(height-36)/zone.offsetHeight)));
+      const targetX=zone.offsetLeft+zone.offsetWidth/2;
+      const targetY=zone.offsetTop+zone.offsetHeight/2;
       x=width/2-targetX*scale;
       y=height/2-targetY*scale;
-      x=Math.min(8,Math.max(width-stageWidth*scale-8,x));
-      y=Math.min(8,Math.max(height-stageHeight*scale-8,y));
     }else{
       scale=Math.min((width-18)/stageWidth,(height-18)/stageHeight);
       x=(width-stageWidth*scale)/2;

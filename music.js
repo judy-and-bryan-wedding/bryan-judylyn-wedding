@@ -1,5 +1,7 @@
 const song=document.getElementById('song');
 const music=document.getElementById('music');
+const musicIcon=music.querySelector('.music-icon');
+const musicLabel=music.querySelector('.music-label');
 const storyButton=document.querySelector('.btn');
 let fadeFrame=0;
 
@@ -24,7 +26,8 @@ document.querySelectorAll('.petals b').forEach((petal,index)=>{
 
 function syncMusicButton(){
   const isPaused=song.paused;
-  music.textContent=isPaused?'♫ Music':'Ⅱ Pause';
+  musicIcon.textContent=isPaused?'♫':'Ⅱ';
+  musicLabel.textContent=isPaused?'Music':'Pause';
   music.setAttribute('aria-label',isPaused?'Play background music':'Pause background music');
 }
 
