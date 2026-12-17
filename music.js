@@ -59,7 +59,15 @@ async function playMusic(){
   syncMusicButton();
 }
 
-music.addEventListener('click',()=>setPlayerOpen(!playerOpen));
+music.addEventListener('click',()=>{
+  music.classList.remove('is-shining');
+  void music.offsetWidth;
+  music.classList.add('is-shining');
+  setPlayerOpen(!playerOpen);
+});
+music.addEventListener('animationend',event=>{
+  if(event.animationName==='music-label-glow')music.classList.remove('is-shining');
+});
 musicToggle.addEventListener('click',()=>{
   if(song.paused)playMusic();
   else{cancelAnimationFrame(fadeFrame);song.pause();}
