@@ -178,7 +178,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .seat-preview{width:100%;margin-top:12px;padding:12px 18px;background:#657d60;color:#fff;box-shadow:0 7px 18px rgba(54,70,50,.18)}
 .seat-preview:disabled{background:#a5aea0;box-shadow:none;cursor:not-allowed;opacity:.75}
 .seat-preview:hover,.seat-preview:focus-visible{background:#526b50}.seat-preview:focus-visible,.view-all:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
-.venue-panel{padding:12px;overflow:hidden}
+.venue-panel{padding:12px;overflow:hidden;scroll-margin-top:68px}
 .venue-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 6px 13px}
 .venue-head p{margin:4px 0 0;color:var(--soft);font-size:13px;line-height:1.35}
 .view-all{flex:none;padding:8px 13px;background:transparent;border:1px solid rgba(95,118,86,.38);color:#52654e}
@@ -321,8 +321,8 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
       <button class="seat-preview" id="show-assigned-seat" type="button" disabled>Show assigned seat</button>
     </div>
     <div class="venue-panel">
-      <div class="venue-head"><div><h3>Yacht deck</h3><p>Aft-deck seating · 50 guest seats</p></div><button class="view-all" id="view-all-seats" type="button">View all</button></div>
-      <div class="venue-camera" id="venue-camera" aria-label="Top view yacht aft-deck seating map">
+      <div class="venue-head"><div><h3>Alvarez Park Cafe Venue</h3><p>Seating arrangement · 50 guest seats</p></div><button class="view-all" id="view-all-seats" type="button">View all</button></div>
+      <div class="venue-camera" id="venue-camera" aria-label="Top view seating arrangement at Alvarez Park Cafe Venue">
         <div class="venue-stage" id="venue-stage">
           <div class="deck-partition deck-partition-top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="ceremony-area" aria-label="Ceremony area"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 42V24C8 12 15 5 24 5s16 7 16 19v18M14 42V25c0-8 4-14 10-14s10 6 10 14v17"/><path d="M5 42h38M10 17c5 1 8-2 10-7M38 17c-5 1-8-2-10-7"/><circle cx="12" cy="14" r="2"/><circle cx="36" cy="14" r="2"/></svg><span>Ceremony</span></div>

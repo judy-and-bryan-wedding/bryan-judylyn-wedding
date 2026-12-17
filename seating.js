@@ -59,6 +59,8 @@
   const showAssigned=document.getElementById('show-assigned-seat');
   const viewAll=document.getElementById('view-all-seats');
   if(!camera||!stage||!form)return;
+  const venuePanel=camera.closest('.venue-panel');
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 
   uniqueGuests.forEach(guest=>{
     const option=document.createElement('option');
@@ -129,12 +131,15 @@
     showAssigned.disabled=true;
   }
 
-  function focusAssignedSeat(){
+  function focusAssignedSeat(scrollToVenue=false){
     if(!target)return;
     camera.classList.remove('is-found');
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       camera.classList.add('is-found');
       frame(true);
+      if(scrollToVenue){
+        venuePanel?.scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
+      }
     }));
   }
 
@@ -208,7 +213,7 @@
 
   form.addEventListener('submit',event=>{event.preventDefault();findGuest();});
   input.addEventListener('change',()=>{if(input.value) findGuest();});
-  showAssigned.addEventListener('click',focusAssignedSeat);
+  showAssigned.addEventListener('click',()=>focusAssignedSeat(true));
   viewAll.addEventListener('click',()=>{camera.classList.remove('is-found');frame(false);});
   window.addEventListener('resize',()=>frame(camera.classList.contains('is-found')));
   requestAnimationFrame(()=>frame(false));
