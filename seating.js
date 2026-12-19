@@ -54,19 +54,72 @@
   const stage=document.getElementById('venue-stage');
   const form=document.getElementById('seat-form');
   const input=document.getElementById('guest-name');
-  const suggestions=document.getElementById('guest-names');
+  const suggestions=document.getElementById('guest-suggestions');
   const result=document.getElementById('seat-result');
   const showAssigned=document.getElementById('show-assigned-seat');
   const viewAll=document.getElementById('view-all-seats');
-  if(!camera||!stage||!form)return;
+  if(!camera||!stage||!form||!input||!suggestions||!result)return;
   const venuePanel=camera.closest('.venue-panel');
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  uniqueGuests.forEach(guest=>{
-    const option=document.createElement('option');
-    option.value=guest.name;
-    suggestions.append(option);
-  });
+  let visibleGuests=[];
+  let activeSuggestion=-1;
+
+  function closeSuggestions(){
+    suggestions.hidden=true;
+    input.setAttribute('aria-expanded','false');
+    input.removeAttribute('aria-activedescendant');
+    activeSuggestion=-1;
+  }
+
+  function setActiveSuggestion(index){
+    const options=[...suggestions.querySelectorAll('.guest-suggestion')];
+    if(!options.length)return;
+    activeSuggestion=(index+options.length)%options.length;
+    options.forEach((option,optionIndex)=>{
+      const active=optionIndex===activeSuggestion;
+      option.classList.toggle('is-active',active);
+      option.setAttribute('aria-selected',String(active));
+    });
+    const active=options[activeSuggestion];
+    input.setAttribute('aria-activedescendant',active.id);
+    active.scrollIntoView({block:'nearest'});
+  }
+
+  function renderSuggestions(){
+    const query=normalize(input.value);
+    visibleGuests=uniqueGuests
+      .filter(guest=>!query||guest.key.includes(query))
+      .sort((a,b)=>{
+        const aStarts=query&&a.key.startsWith(query)?0:1;
+        const bStarts=query&&b.key.startsWith(query)?0:1;
+        return aStarts-bStarts||a.name.localeCompare(b.name);
+      })
+      .slice(0,8);
+    suggestions.replaceChildren();
+    activeSuggestion=-1;
+    input.removeAttribute('aria-activedescendant');
+    if(!visibleGuests.length){
+      const empty=document.createElement('div');
+      empty.className='guest-suggestion-empty';
+      empty.textContent='No matching guest. Check the spelling or ask the reception team.';
+      suggestions.append(empty);
+    }else{
+      visibleGuests.forEach((guest,index)=>{
+        const option=document.createElement('button');
+        option.type='button';
+        option.id='guest-suggestion-'+index;
+        option.className='guest-suggestion';
+        option.setAttribute('role','option');
+        option.setAttribute('aria-selected','false');
+        option.dataset.index=index;
+        option.textContent=guest.name;
+        suggestions.append(option);
+      });
+    }
+    suggestions.hidden=false;
+    input.setAttribute('aria-expanded','true');
+  }
 
   const seatElements=new Map();
   stage.querySelectorAll('.table-zone').forEach(zone=>{
@@ -211,8 +264,50 @@
     renderResult(guest);
   }
 
-  form.addEventListener('submit',event=>{event.preventDefault();findGuest();});
-  input.addEventListener('change',()=>{if(input.value) findGuest();});
+  function chooseGuest(guest){
+    if(!guest)return;
+    input.value=guest.name;
+    closeSuggestions();
+    renderResult(guest);
+    input.blur();
+  }
+
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    closeSuggestions();
+    findGuest();
+  });
+  input.addEventListener('focus',renderSuggestions);
+  input.addEventListener('input',renderSuggestions);
+  input.addEventListener('keydown',event=>{
+    if(event.key==='ArrowDown'){
+      event.preventDefault();
+      if(suggestions.hidden)renderSuggestions();
+      setActiveSuggestion(activeSuggestion+1);
+    }else if(event.key==='ArrowUp'){
+      event.preventDefault();
+      if(suggestions.hidden)renderSuggestions();
+      setActiveSuggestion(activeSuggestion-1);
+    }else if(event.key==='Enter'&&activeSuggestion>=0){
+      event.preventDefault();
+      chooseGuest(visibleGuests[activeSuggestion]);
+    }else if(event.key==='Escape'){
+      closeSuggestions();
+    }
+  });
+  input.addEventListener('blur',()=>{
+    setTimeout(()=>{
+      if(!form.contains(document.activeElement))closeSuggestions();
+    },100);
+  });
+  suggestions.addEventListener('click',event=>{
+    const option=event.target.closest('.guest-suggestion');
+    if(!option)return;
+    chooseGuest(visibleGuests[Number(option.dataset.index)]);
+  });
+  document.addEventListener('pointerdown',event=>{
+    if(!form.contains(event.target))closeSuggestions();
+  });
   showAssigned.addEventListener('click',()=>focusAssignedSeat(true));
   viewAll.addEventListener('click',()=>{camera.classList.remove('is-found');frame(false);});
   window.addEventListener('resize',()=>frame(camera.classList.contains('is-found')));
