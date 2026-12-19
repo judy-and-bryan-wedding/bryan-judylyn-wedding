@@ -69,13 +69,6 @@ const petalShapes=[
 document.querySelectorAll('.petals b').forEach((petal,index)=>{
   const type=index%4;
   petal.querySelectorAll('svg > path:first-of-type').forEach(path=>path.setAttribute('d',petalShapes[type]));
-  const fall=[34,32,37,35][type]+(index%3)*1.25;
-  const drift=[19,21,23,18][type]+(index%2)*1.1;
-  const turn=[20,22,24,21][type]+(index%3)*.9;
-  petal.style.setProperty('--fall-time',`${fall}s`);
-  petal.style.setProperty('--drift-time',`${drift}s`);
-  petal.style.setProperty('--turn-time',`${turn}s`);
-  petal.style.setProperty('--fl',`${-(Math.random()*fall).toFixed(2)}s`);
 });
 
 function syncMusicButton(){
