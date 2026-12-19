@@ -34,9 +34,9 @@ function seekBy(seconds){
 
 if(mediaSession){
   mediaSession.metadata=new MediaMetadata({
-    title:'Libu-Libong Buwan (Uuwian)',
-    artist:'Kyle Raphael',
-    album:'Judylyn & Bryan · Wedding Theme Song',
+    title:'Judylyn & Bryan Wedding Theme Song',
+    artist:'Libu-Libong Buwan (Uuwian) · Kyle Raphael',
+    album:'Judylyn & Bryan · December 27, 2026',
     artwork:[{
       src:new URL('assets/soundtrack-wedding.jpg',document.baseURI).href,
       sizes:'484x463',
