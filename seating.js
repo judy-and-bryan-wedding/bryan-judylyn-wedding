@@ -56,9 +56,9 @@
   const input=document.getElementById('guest-name');
   const suggestions=document.getElementById('guest-suggestions');
   const result=document.getElementById('seat-result');
-  const showAssigned=document.getElementById('show-assigned-seat');
+  const seatAction=document.getElementById('seat-action');
   const viewAll=document.getElementById('view-all-seats');
-  if(!camera||!stage||!form||!input||!suggestions||!result)return;
+  if(!camera||!stage||!form||!input||!suggestions||!result||!seatAction||!viewAll)return;
   const venuePanel=camera.closest('.venue-panel');
   const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -181,7 +181,6 @@
       target.querySelector('.seat-arrow')?.remove();
     }
     target=null;
-    showAssigned.disabled=true;
   }
 
   function focusAssignedSeat(scrollToVenue=false){
@@ -208,7 +207,6 @@
     arrow.append(label);
     arrow.insertAdjacentHTML('beforeend','<svg viewBox="0 0 28 36" aria-hidden="true"><path d="M14 35C12 27 5 23 3 16C1 8 6 2 14 2s13 6 11 14c-2 7-9 11-11 19Z" fill="currentColor"/><circle cx="14" cy="13" r="4" fill="#f7f3e8"/></svg>');
     target.append(arrow);
-    showAssigned.disabled=false;
     focusAssignedSeat();
   }
 
@@ -252,16 +250,17 @@
 
   function findGuest(){
     const query=normalize(input.value);
-    if(!query){showMessage('Guest lookup','Enter your full name above.');return;}
+    if(!query){showMessage('Guest lookup','Enter your full name above.');return null;}
     let guest=uniqueGuests.find(item=>item.key===query);
     if(!guest){
       const matches=uniqueGuests.filter(item=>item.key.includes(query));
       if(matches.length===1)guest=matches[0];
-      else if(matches.length>1){showMessage('More than one match','Please select your full name from the suggestions.');return;}
+      else if(matches.length>1){showMessage('More than one match','Please select your full name from the suggestions.');return null;}
     }
-    if(!guest){showMessage('Name not found','Please check the spelling or ask the reception team for help.');return;}
+    if(!guest){showMessage('Name not found','Please check the spelling or ask the reception team for help.');return null;}
     input.value=guest.name;
     renderResult(guest);
+    return guest;
   }
 
   function chooseGuest(guest){
@@ -275,7 +274,8 @@
   form.addEventListener('submit',event=>{
     event.preventDefault();
     closeSuggestions();
-    findGuest();
+    const guest=findGuest();
+    if(guest?.seat)focusAssignedSeat(true);
   });
   input.addEventListener('focus',renderSuggestions);
   input.addEventListener('input',renderSuggestions);
@@ -308,7 +308,6 @@
   document.addEventListener('pointerdown',event=>{
     if(!form.contains(event.target))closeSuggestions();
   });
-  showAssigned.addEventListener('click',()=>focusAssignedSeat(true));
   viewAll.addEventListener('click',()=>{camera.classList.remove('is-found');frame(false);});
   window.addEventListener('resize',()=>frame(camera.classList.contains('is-found')));
   requestAnimationFrame(()=>frame(false));

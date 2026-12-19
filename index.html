@@ -170,15 +170,13 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .seat-form{position:relative;display:flex;align-items:flex-start;gap:8px;margin:0 0 18px}
 .guest-search{position:relative;min-width:0;flex:1}.seat-form input{width:100%;min-width:0;appearance:none;-webkit-appearance:none;border:1px solid rgba(95,118,86,.35);border-radius:999px;padding:11px 15px;background:rgba(255,255,255,.72);color:#42523f;font:14px Jost,Arial,sans-serif;outline:none}.seat-form input::placeholder{color:#778573;opacity:1}.seat-form input:focus{border-color:#657d60;box-shadow:0 0 0 3px rgba(101,125,96,.16)}
 .guest-suggestions{position:absolute;left:0;right:0;top:calc(100% + 7px);z-index:25;max-height:min(290px,46vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid rgba(95,118,86,.34);border-radius:16px;background:#fffdf7;box-shadow:0 14px 32px rgba(40,54,37,.2);-webkit-overflow-scrolling:touch}.guest-suggestions[hidden]{display:none}.guest-suggestion{display:block;width:100%;min-height:44px;padding:11px 12px;border:0;border-radius:11px;background:transparent;color:#42523f;text-align:left;font:14px/1.35 Jost,Arial,sans-serif;cursor:pointer}.guest-suggestion:hover,.guest-suggestion:focus-visible,.guest-suggestion.is-active{background:#e6eddf;color:#334530;outline:none}.guest-suggestion-empty{padding:13px 12px;color:#6b7b6c;font:13px/1.4 Jost,Arial,sans-serif}
-.seat-form>button,.seat-preview,.view-all{border:0;border-radius:999px;font:400 13px Jost,Arial,sans-serif;cursor:pointer}
+.seat-form>button,.view-all{border:0;border-radius:999px;font:400 13px Jost,Arial,sans-serif;cursor:pointer}
 .seat-form>button{padding:10px 16px;background:#657d60;color:#fff;cursor:pointer}.seat-form>button:hover,.seat-form>button:focus-visible{background:#526b50}.seat-form>button:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
 .sample-result{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:13px;border:1px dashed rgba(95,118,86,.42);border-radius:14px;background:rgba(224,232,216,.45)}
 .sample-result span{width:100%;font:400 10px Jost,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
 .sample-result strong{padding:7px 12px;border-radius:999px;background:#fffdf7;color:#42523f;font:600 15px 'Cormorant Garamond',Georgia,serif;box-shadow:0 2px 8px rgba(54,70,50,.08)}
 .sample-result .seat-result-name{width:100%;border-radius:10px;font-size:17px}.sample-result.is-pending{border-color:rgba(185,154,91,.58);background:rgba(239,226,196,.45)}
-.seat-preview{width:100%;margin-top:12px;padding:12px 18px;background:#657d60;color:#fff;box-shadow:0 7px 18px rgba(54,70,50,.18)}
-.seat-preview:disabled{background:#a5aea0;box-shadow:none;cursor:not-allowed;opacity:.75}
-.seat-preview:hover,.seat-preview:focus-visible{background:#526b50}.seat-preview:focus-visible,.view-all:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+.view-all:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
 .venue-panel{padding:12px;overflow:hidden;scroll-margin-top:68px}
 .venue-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:7px 6px 13px}
 .venue-head p{margin:4px 0 0;color:var(--soft);font-size:13px;line-height:1.35}
@@ -223,7 +221,7 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
 .venue-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:12px 0 2px;color:var(--soft);font:400 11px Jost,Arial,sans-serif}
 .venue-legend span{display:flex;align-items:center;gap:6px}.venue-legend i{width:10px;height:10px;border-radius:50%;background:#f8f4e9;border:1px solid rgba(79,95,72,.38)}.venue-legend span:last-child i{background:#6a8464}
 @media(min-width:780px){.seat-finder{grid-template-columns:270px 1fr}.seat-panel{align-self:start;position:sticky;top:72px}}
-@media(max-width:520px){nav{gap:11px;padding-inline:max(8px,env(safe-area-inset-left))}nav a{font-size:13px}nav img{height:26px}.pages section:not(#story){padding-inline:18px}.pages #seats{padding-inline:14px}.seat-form{flex-direction:column}.guest-search,.seat-form>button{width:100%}.guest-suggestions{position:static;max-height:min(260px,38vh);margin-top:7px}.seat-form>button{padding:11px;min-height:44px}.venue-camera{height:455px}.venue-head{align-items:flex-start}.venue-head h3{font-size:22px}.upload-button,.seat-preview,.view-all{min-height:44px}}
+@media(max-width:520px){nav{gap:11px;padding-inline:max(8px,env(safe-area-inset-left))}nav a{font-size:13px}nav img{height:26px}.pages section:not(#story){padding-inline:18px}.pages #seats{padding-inline:14px}.seat-form{flex-direction:column}.guest-search,.seat-form>button{width:100%}.guest-suggestions{max-height:min(260px,38vh)}.seat-form>button{padding:11px;min-height:44px}.venue-camera{height:455px}.venue-head{align-items:flex-start}.venue-head h3{font-size:22px}.upload-button,.view-all{min-height:44px}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seat-panel,:root:not([data-theme="light"]) .venue-panel{background:rgba(35,46,32,.9)}:root:not([data-theme="light"]) .seat-panel h3,:root:not([data-theme="light"]) .venue-head h3{color:var(--ink)}:root:not([data-theme="light"]) .seat-form input{border-color:rgba(174,199,165,.4);background:#20291e;color:#e3eadb}:root:not([data-theme="light"]) .seat-form input::placeholder{color:#a4b39c}:root:not([data-theme="light"]) .seat-form input:focus{border-color:#8fae86;box-shadow:0 0 0 3px rgba(143,174,134,.2)}:root:not([data-theme="light"]) .guest-suggestions{border-color:rgba(174,199,165,.35);background:#20291e;box-shadow:0 16px 36px rgba(0,0,0,.42)}:root:not([data-theme="light"]) .guest-suggestion{color:#e3eadb}:root:not([data-theme="light"]) .guest-suggestion:hover,:root:not([data-theme="light"]) .guest-suggestion:focus-visible,:root:not([data-theme="light"]) .guest-suggestion.is-active{background:#354532;color:#f1f5ed}:root:not([data-theme="light"]) .guest-suggestion-empty{color:#a4b39c}:root:not([data-theme="light"]) .sample-result{background:rgba(82,105,76,.28)}:root:not([data-theme="light"]) .sample-result strong{background:#293326;color:var(--ink)}:root:not([data-theme="light"]) .view-all{color:var(--ink)}}
 @media(prefers-reduced-motion:reduce){.venue-stage{transition:none}.seat-arrow svg,.venue-camera::before,.venue-camera::after{animation:none}}
 .music-player{position:fixed;right:14px;right:max(14px,env(safe-area-inset-right));bottom:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:30;width:64px;height:64px;isolation:isolate}
@@ -342,12 +340,11 @@ p{line-height:1.7;font-size:18px;margin:0 0 14px}
           <input id="guest-name" type="search" placeholder="Enter guest name" aria-label="Guest name" role="combobox" aria-autocomplete="list" aria-controls="guest-suggestions" aria-expanded="false" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" required>
           <div class="guest-suggestions" id="guest-suggestions" role="listbox" aria-label="Matching guest names" hidden></div>
         </div>
-        <button type="submit">Find</button>
+        <button id="seat-action" type="submit">Find &amp; show seat</button>
       </form>
       <div class="sample-result" id="seat-result" aria-live="polite">
         <span>Guest lookup</span><strong class="seat-result-name">Select your name above</strong>
       </div>
-      <button class="seat-preview" id="show-assigned-seat" type="button" disabled>Show assigned seat</button>
     </div>
     <div class="venue-panel">
       <div class="venue-head"><div><h3>Alvarez Park Cafe Venue</h3><p>Seating arrangement · 50 guest seats</p></div><button class="view-all" id="view-all-seats" type="button">View all</button></div>
@@ -433,7 +430,7 @@ function f(){var x=Math.floor(Math.max(0,t-Date.now())/1000);e.d.textContent=p(M
 f();setInterval(f,1000)})();
 new IntersectionObserver(function(e){var w=document.querySelector('.petals');if(w)w.classList.toggle('off',!e[0].isIntersecting)},{threshold:0}).observe(document.querySelector('.hero'));
 </script>
-<script src="seating.js?v=8"></script>
+<script src="seating.js?v=9"></script>
 <script src="music.js?v=6"></script>
 <script type="module" src="gallery.js"></script>
 </body>
