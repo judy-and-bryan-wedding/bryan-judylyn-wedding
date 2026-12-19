@@ -6,6 +6,59 @@ const musicToggle=document.getElementById('music-toggle');
 let fadeFrame=0;
 let playerOpen=false;
 
+const mediaSession='mediaSession' in navigator&&'MediaMetadata' in window?navigator.mediaSession:null;
+
+function setMediaAction(action,handler){
+  if(!mediaSession)return;
+  try{mediaSession.setActionHandler(action,handler);}catch{}
+}
+
+function syncLockScreen(){
+  if(!mediaSession)return;
+  mediaSession.playbackState=song.paused?'paused':'playing';
+  if(!Number.isFinite(song.duration)||song.duration<=0)return;
+  try{
+    mediaSession.setPositionState({
+      duration:song.duration,
+      playbackRate:song.playbackRate,
+      position:Math.min(song.currentTime,song.duration)
+    });
+  }catch{}
+}
+
+function seekBy(seconds){
+  if(!Number.isFinite(song.duration))return;
+  song.currentTime=Math.max(0,Math.min(song.duration,song.currentTime+seconds));
+  syncLockScreen();
+}
+
+if(mediaSession){
+  mediaSession.metadata=new MediaMetadata({
+    title:'Libu-Libong Buwan (Uuwian)',
+    artist:'Kyle Raphael',
+    album:'Judylyn & Bryan · Wedding Theme Song',
+    artwork:[{
+      src:new URL('assets/soundtrack-wedding.jpg',document.baseURI).href,
+      sizes:'484x463',
+      type:'image/jpeg'
+    }]
+  });
+  setMediaAction('play',()=>playMusic());
+  setMediaAction('pause',()=>{
+    cancelAnimationFrame(fadeFrame);
+    song.pause();
+  });
+  setMediaAction('seekbackward',details=>seekBy(-(details.seekOffset||10)));
+  setMediaAction('seekforward',details=>seekBy(details.seekOffset||10));
+  setMediaAction('seekto',details=>{
+    if(details.seekTime==null||!Number.isFinite(song.duration))return;
+    const time=Math.max(0,Math.min(song.duration,details.seekTime));
+    if(details.fastSeek&&'fastSeek' in song)song.fastSeek(time);
+    else song.currentTime=time;
+    syncLockScreen();
+  });
+}
+
 const petalShapes=[
   'M20 62C12 52 2 40 3 22C4 10 10 4 15 5C18 5.5 19.5 9 20 12C20.5 9 22 5.5 25 5C30 4 36 10 37 22C38 40 28 52 20 62Z',
   'M18 62C10 52 2 38 6 22C9 10 16 4 21 6C26 8 25 15 22 21C28 14 34 14 36 20C39 31 31 46 18 62Z',
@@ -30,6 +83,7 @@ function syncMusicButton(){
   player.classList.toggle('is-playing',!isPaused);
   musicToggle.setAttribute('aria-label',isPaused?'Play Libu-Libong Buwan (Uuwian)':'Pause Libu-Libong Buwan (Uuwian)');
   music.title=isPaused?'Open music player':'Libu-Libong Buwan (Uuwian) is playing';
+  syncLockScreen();
 }
 
 function setPlayerOpen(open){
@@ -77,5 +131,8 @@ window.addEventListener('scroll',()=>{
 },{passive:true});
 song.addEventListener('play',syncMusicButton);
 song.addEventListener('pause',syncMusicButton);
+song.addEventListener('loadedmetadata',syncLockScreen);
+song.addEventListener('durationchange',syncLockScreen);
+song.addEventListener('timeupdate',syncLockScreen);
 setPlayerOpen(false);
 syncMusicButton();
